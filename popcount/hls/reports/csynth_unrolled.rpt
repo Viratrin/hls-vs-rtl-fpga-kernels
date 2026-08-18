@@ -1,0 +1,218 @@
+
+
+================================================================
+== Synthesis Summary Report of 'popcount_hls'
+================================================================
++ General Information: 
+    * Date:           Mon Aug 17 21:34:08 2026
+    * Version:        2025.2 (Build 6295257 on Nov 14 2025)
+    * Project:        proj
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: artix7
+    * Target device:  xc7a35t-csg324-1
+    
+
+* Performance & Resource Estimates: 
++----------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+----------+-----------+-----+
+|     Modules    | Issue|               | Iteration|         | Trip |          |      Latency     |      |      |    |          |           |     |
+|     & Loops    | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|  (ns)  | Slack| BRAM | DSP|    FF    |    LUT    | URAM|
++----------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+----------+-----------+-----+
+|+ popcount_hls  |     -|              -|         -|        2|     -|        no|        1|  10.000|  0.67|     -|   -|  42 (~0%)|  1416 (6%)|    -|
++----------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+----------+-----------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* Other Ports
++-----------+---------+-----------+----------+
+| Port      | Mode    | Direction | Bitwidth |
++-----------+---------+-----------+----------+
+| ap_return |         | out       | 8        |
+| x         | ap_none | in        | 128      |
++-----------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------+
+| Argument | Direction | Datatype     |
++----------+-----------+--------------+
+| x        | in        | ap_uint<128> |
+| return   | out       | ap_uint<8>   |
++----------+-----------+--------------+
+
+* SW-to-HW Mapping
++----------+--------------+---------+
+| Argument | HW Interface | HW Type |
++----------+--------------+---------+
+| x        | x            | port    |
+| return   | ap_return    | port    |
++----------+--------------+---------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++---------------------------+-----+--------+--------------+-----+--------+---------+
+| Name                      | DSP | Pragma | Variable     | Op  | Impl   | Latency |
++---------------------------+-----+--------+--------------+-----+--------+---------+
+| + popcount_hls            | 0   |        |              |     |        |         |
+|   add_ln12_fu_1816_p2     |     |        | add_ln12     | add | fabric | 0       |
+|   add_ln12_1_fu_1826_p2   |     |        | add_ln12_1   | add | fabric | 0       |
+|   add_ln12_2_fu_1836_p2   |     |        | add_ln12_2   | add | fabric | 0       |
+|   add_ln12_3_fu_1846_p2   |     |        | add_ln12_3   | add | fabric | 0       |
+|   add_ln12_4_fu_1856_p2   |     |        | add_ln12_4   | add | fabric | 0       |
+|   add_ln12_5_fu_1866_p2   |     |        | add_ln12_5   | add | fabric | 0       |
+|   add_ln12_6_fu_1876_p2   |     |        | add_ln12_6   | add | fabric | 0       |
+|   add_ln12_7_fu_1886_p2   |     |        | add_ln12_7   | add | fabric | 0       |
+|   add_ln12_8_fu_1896_p2   |     |        | add_ln12_8   | add | fabric | 0       |
+|   add_ln12_9_fu_1906_p2   |     |        | add_ln12_9   | add | fabric | 0       |
+|   add_ln12_10_fu_1916_p2  |     |        | add_ln12_10  | add | fabric | 0       |
+|   add_ln12_11_fu_1926_p2  |     |        | add_ln12_11  | add | fabric | 0       |
+|   add_ln12_12_fu_1936_p2  |     |        | add_ln12_12  | add | fabric | 0       |
+|   add_ln12_13_fu_1946_p2  |     |        | add_ln12_13  | add | fabric | 0       |
+|   add_ln12_14_fu_1956_p2  |     |        | add_ln12_14  | add | fabric | 0       |
+|   add_ln12_15_fu_1962_p2  |     |        | add_ln12_15  | add | fabric | 0       |
+|   add_ln12_16_fu_1972_p2  |     |        | add_ln12_16  | add | fabric | 0       |
+|   add_ln12_17_fu_1982_p2  |     |        | add_ln12_17  | add | fabric | 0       |
+|   add_ln12_18_fu_1992_p2  |     |        | add_ln12_18  | add | fabric | 0       |
+|   add_ln12_19_fu_2002_p2  |     |        | add_ln12_19  | add | fabric | 0       |
+|   add_ln12_20_fu_2012_p2  |     |        | add_ln12_20  | add | fabric | 0       |
+|   add_ln12_21_fu_2022_p2  |     |        | add_ln12_21  | add | fabric | 0       |
+|   add_ln12_22_fu_2032_p2  |     |        | add_ln12_22  | add | fabric | 0       |
+|   add_ln12_23_fu_2042_p2  |     |        | add_ln12_23  | add | fabric | 0       |
+|   add_ln12_24_fu_2052_p2  |     |        | add_ln12_24  | add | fabric | 0       |
+|   add_ln12_25_fu_2062_p2  |     |        | add_ln12_25  | add | fabric | 0       |
+|   add_ln12_26_fu_2072_p2  |     |        | add_ln12_26  | add | fabric | 0       |
+|   add_ln12_27_fu_2082_p2  |     |        | add_ln12_27  | add | fabric | 0       |
+|   add_ln12_28_fu_2092_p2  |     |        | add_ln12_28  | add | fabric | 0       |
+|   add_ln12_29_fu_2102_p2  |     |        | add_ln12_29  | add | fabric | 0       |
+|   add_ln12_30_fu_2990_p2  |     |        | add_ln12_30  | add | fabric | 0       |
+|   add_ln12_31_fu_2108_p2  |     |        | add_ln12_31  | add | fabric | 0       |
+|   add_ln12_32_fu_2118_p2  |     |        | add_ln12_32  | add | fabric | 0       |
+|   add_ln12_33_fu_2128_p2  |     |        | add_ln12_33  | add | fabric | 0       |
+|   add_ln12_34_fu_2138_p2  |     |        | add_ln12_34  | add | fabric | 0       |
+|   add_ln12_35_fu_2148_p2  |     |        | add_ln12_35  | add | fabric | 0       |
+|   add_ln12_36_fu_2158_p2  |     |        | add_ln12_36  | add | fabric | 0       |
+|   add_ln12_37_fu_2168_p2  |     |        | add_ln12_37  | add | fabric | 0       |
+|   add_ln12_38_fu_2178_p2  |     |        | add_ln12_38  | add | fabric | 0       |
+|   add_ln12_39_fu_2188_p2  |     |        | add_ln12_39  | add | fabric | 0       |
+|   add_ln12_40_fu_2198_p2  |     |        | add_ln12_40  | add | fabric | 0       |
+|   add_ln12_41_fu_2208_p2  |     |        | add_ln12_41  | add | fabric | 0       |
+|   add_ln12_42_fu_2218_p2  |     |        | add_ln12_42  | add | fabric | 0       |
+|   add_ln12_43_fu_2228_p2  |     |        | add_ln12_43  | add | fabric | 0       |
+|   add_ln12_44_fu_2238_p2  |     |        | add_ln12_44  | add | fabric | 0       |
+|   add_ln12_45_fu_2248_p2  |     |        | add_ln12_45  | add | fabric | 0       |
+|   add_ln12_46_fu_2254_p2  |     |        | add_ln12_46  | add | fabric | 0       |
+|   add_ln12_47_fu_2264_p2  |     |        | add_ln12_47  | add | fabric | 0       |
+|   add_ln12_48_fu_2274_p2  |     |        | add_ln12_48  | add | fabric | 0       |
+|   add_ln12_49_fu_2284_p2  |     |        | add_ln12_49  | add | fabric | 0       |
+|   add_ln12_50_fu_2294_p2  |     |        | add_ln12_50  | add | fabric | 0       |
+|   add_ln12_51_fu_2304_p2  |     |        | add_ln12_51  | add | fabric | 0       |
+|   add_ln12_52_fu_2314_p2  |     |        | add_ln12_52  | add | fabric | 0       |
+|   add_ln12_53_fu_2324_p2  |     |        | add_ln12_53  | add | fabric | 0       |
+|   add_ln12_54_fu_2334_p2  |     |        | add_ln12_54  | add | fabric | 0       |
+|   add_ln12_55_fu_2344_p2  |     |        | add_ln12_55  | add | fabric | 0       |
+|   add_ln12_56_fu_2354_p2  |     |        | add_ln12_56  | add | fabric | 0       |
+|   add_ln12_57_fu_2364_p2  |     |        | add_ln12_57  | add | fabric | 0       |
+|   add_ln12_58_fu_2374_p2  |     |        | add_ln12_58  | add | fabric | 0       |
+|   add_ln12_59_fu_2384_p2  |     |        | add_ln12_59  | add | fabric | 0       |
+|   add_ln12_60_fu_2394_p2  |     |        | add_ln12_60  | add | fabric | 0       |
+|   add_ln12_61_fu_3006_p2  |     |        | add_ln12_61  | add | fabric | 0       |
+|   add_ln12_62_fu_3016_p2  |     |        | add_ln12_62  | add | fabric | 0       |
+|   add_ln12_63_fu_2400_p2  |     |        | add_ln12_63  | add | fabric | 0       |
+|   add_ln12_64_fu_2410_p2  |     |        | add_ln12_64  | add | fabric | 0       |
+|   add_ln12_65_fu_2420_p2  |     |        | add_ln12_65  | add | fabric | 0       |
+|   add_ln12_66_fu_2430_p2  |     |        | add_ln12_66  | add | fabric | 0       |
+|   add_ln12_67_fu_2440_p2  |     |        | add_ln12_67  | add | fabric | 0       |
+|   add_ln12_68_fu_2450_p2  |     |        | add_ln12_68  | add | fabric | 0       |
+|   add_ln12_69_fu_2460_p2  |     |        | add_ln12_69  | add | fabric | 0       |
+|   add_ln12_70_fu_2470_p2  |     |        | add_ln12_70  | add | fabric | 0       |
+|   add_ln12_71_fu_2480_p2  |     |        | add_ln12_71  | add | fabric | 0       |
+|   add_ln12_72_fu_2490_p2  |     |        | add_ln12_72  | add | fabric | 0       |
+|   add_ln12_73_fu_2500_p2  |     |        | add_ln12_73  | add | fabric | 0       |
+|   add_ln12_74_fu_2510_p2  |     |        | add_ln12_74  | add | fabric | 0       |
+|   add_ln12_75_fu_2520_p2  |     |        | add_ln12_75  | add | fabric | 0       |
+|   add_ln12_76_fu_2530_p2  |     |        | add_ln12_76  | add | fabric | 0       |
+|   add_ln12_77_fu_2540_p2  |     |        | add_ln12_77  | add | fabric | 0       |
+|   add_ln12_78_fu_2546_p2  |     |        | add_ln12_78  | add | fabric | 0       |
+|   add_ln12_79_fu_2556_p2  |     |        | add_ln12_79  | add | fabric | 0       |
+|   add_ln12_80_fu_2566_p2  |     |        | add_ln12_80  | add | fabric | 0       |
+|   add_ln12_81_fu_2576_p2  |     |        | add_ln12_81  | add | fabric | 0       |
+|   add_ln12_82_fu_2586_p2  |     |        | add_ln12_82  | add | fabric | 0       |
+|   add_ln12_83_fu_2596_p2  |     |        | add_ln12_83  | add | fabric | 0       |
+|   add_ln12_84_fu_2606_p2  |     |        | add_ln12_84  | add | fabric | 0       |
+|   add_ln12_85_fu_2616_p2  |     |        | add_ln12_85  | add | fabric | 0       |
+|   add_ln12_86_fu_2626_p2  |     |        | add_ln12_86  | add | fabric | 0       |
+|   add_ln12_87_fu_2636_p2  |     |        | add_ln12_87  | add | fabric | 0       |
+|   add_ln12_88_fu_2646_p2  |     |        | add_ln12_88  | add | fabric | 0       |
+|   add_ln12_89_fu_2656_p2  |     |        | add_ln12_89  | add | fabric | 0       |
+|   add_ln12_90_fu_2666_p2  |     |        | add_ln12_90  | add | fabric | 0       |
+|   add_ln12_91_fu_2676_p2  |     |        | add_ln12_91  | add | fabric | 0       |
+|   add_ln12_92_fu_2686_p2  |     |        | add_ln12_92  | add | fabric | 0       |
+|   add_ln12_93_fu_3032_p2  |     |        | add_ln12_93  | add | fabric | 0       |
+|   add_ln12_94_fu_2692_p2  |     |        | add_ln12_94  | add | fabric | 0       |
+|   add_ln12_95_fu_2702_p2  |     |        | add_ln12_95  | add | fabric | 0       |
+|   add_ln12_96_fu_2712_p2  |     |        | add_ln12_96  | add | fabric | 0       |
+|   add_ln12_97_fu_2722_p2  |     |        | add_ln12_97  | add | fabric | 0       |
+|   add_ln12_98_fu_2732_p2  |     |        | add_ln12_98  | add | fabric | 0       |
+|   add_ln12_99_fu_2742_p2  |     |        | add_ln12_99  | add | fabric | 0       |
+|   add_ln12_100_fu_2752_p2 |     |        | add_ln12_100 | add | fabric | 0       |
+|   add_ln12_101_fu_2762_p2 |     |        | add_ln12_101 | add | fabric | 0       |
+|   add_ln12_102_fu_2772_p2 |     |        | add_ln12_102 | add | fabric | 0       |
+|   add_ln12_103_fu_2782_p2 |     |        | add_ln12_103 | add | fabric | 0       |
+|   add_ln12_104_fu_2792_p2 |     |        | add_ln12_104 | add | fabric | 0       |
+|   add_ln12_105_fu_2802_p2 |     |        | add_ln12_105 | add | fabric | 0       |
+|   add_ln12_106_fu_2812_p2 |     |        | add_ln12_106 | add | fabric | 0       |
+|   add_ln12_107_fu_2822_p2 |     |        | add_ln12_107 | add | fabric | 0       |
+|   add_ln12_108_fu_2832_p2 |     |        | add_ln12_108 | add | fabric | 0       |
+|   add_ln12_109_fu_2838_p2 |     |        | add_ln12_109 | add | fabric | 0       |
+|   add_ln12_110_fu_2848_p2 |     |        | add_ln12_110 | add | fabric | 0       |
+|   add_ln12_111_fu_2858_p2 |     |        | add_ln12_111 | add | fabric | 0       |
+|   add_ln12_112_fu_2868_p2 |     |        | add_ln12_112 | add | fabric | 0       |
+|   add_ln12_113_fu_2878_p2 |     |        | add_ln12_113 | add | fabric | 0       |
+|   add_ln12_114_fu_2888_p2 |     |        | add_ln12_114 | add | fabric | 0       |
+|   add_ln12_115_fu_2898_p2 |     |        | add_ln12_115 | add | fabric | 0       |
+|   add_ln12_116_fu_2908_p2 |     |        | add_ln12_116 | add | fabric | 0       |
+|   add_ln12_117_fu_2918_p2 |     |        | add_ln12_117 | add | fabric | 0       |
+|   add_ln12_118_fu_2928_p2 |     |        | add_ln12_118 | add | fabric | 0       |
+|   add_ln12_119_fu_2938_p2 |     |        | add_ln12_119 | add | fabric | 0       |
+|   add_ln12_120_fu_2948_p2 |     |        | add_ln12_120 | add | fabric | 0       |
+|   add_ln12_121_fu_2958_p2 |     |        | add_ln12_121 | add | fabric | 0       |
+|   add_ln12_122_fu_2968_p2 |     |        | add_ln12_122 | add | fabric | 0       |
+|   add_ln12_123_fu_2978_p2 |     |        | add_ln12_123 | add | fabric | 0       |
+|   add_ln12_124_fu_3048_p2 |     |        | add_ln12_124 | add | fabric | 0       |
+|   add_ln12_125_fu_3058_p2 |     |        | add_ln12_125 | add | fabric | 0       |
+|   ap_return               |     |        | acc_1        | add | fabric | 0       |
++---------------------------+-----+--------+--------------+-----+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
+  No bind storage info in design
+
+================================================================
+== Pragma Report
+================================================================
+* Valid Pragma Syntax
++--------+---------+--------------------------------------+
+| Type   | Options | Location                             |
++--------+---------+--------------------------------------+
+| UNROLL |         | in popcount_hls (popcounthls.cpp:11) |
++--------+---------+--------------------------------------+
+
+

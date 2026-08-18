@@ -1,0 +1,167 @@
+
+
+================================================================
+== Synthesis Summary Report of 'lzc_hls_naive'
+================================================================
++ General Information: 
+    * Date:           Mon Aug 17 21:39:53 2026
+    * Version:        2025.2 (Build 6295257 on Nov 14 2025)
+    * Project:        proj
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: artix7
+    * Target device:  xc7a35t-csg324-1
+    
+
+* Performance & Resource Estimates: 
++-------------------------------------------+--------+---------------+----------+---------+------+----------+---------+--------+-------+------+----+-----------+------------+-----+
+|                  Modules                  |  Issue |               | Iteration|         | Trip |          |      Latency     |       |      |    |           |            |     |
+|                  & Loops                  |  Type  | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|  (ns)  | Slack | BRAM | DSP|     FF    |     LUT    | URAM|
++-------------------------------------------+--------+---------------+----------+---------+------+----------+---------+--------+-------+------+----+-----------+------------+-----+
+|+ lzc_hls_naive                            |  Timing|              -|         -|       10|     -|        no|        9|  98.455|  -3.64|     -|   -|  187 (~0%)|  2858 (13%)|    -|
+| + lzc_hls_naive_Pipeline_VITIS_LOOP_12_1  |  Timing|              -|         -|        -|     -|       yes|        6|  60.000|  -1.11|     -|   -|   32 (~0%)|  2398 (11%)|    -|
+|  o VITIS_LOOP_12_1                        |       -|              -|         2|        1|     4|       yes|        4|  40.000|   7.30|     -|   -|          -|           -|    -|
++-------------------------------------------+--------+---------------+----------+---------+------+----------+---------+--------+-------+------+----+-----------+------------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* Other Ports
++-----------+---------+-----------+----------+
+| Port      | Mode    | Direction | Bitwidth |
++-----------+---------+-----------+----------+
+| ap_return |         | out       | 8        |
+| x         | ap_none | in        | 128      |
++-----------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------+
+| Argument | Direction | Datatype     |
++----------+-----------+--------------+
+| x        | in        | ap_uint<128> |
+| return   | out       | ap_uint<8>   |
++----------+-----------+--------------+
+
+* SW-to-HW Mapping
++----------+--------------+---------+
+| Argument | HW Interface | HW Type |
++----------+--------------+---------+
+| x        | x            | port    |
+| return   | ap_return    | port    |
++----------+--------------+---------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------------------+-----+--------+----------+-----------+--------+---------+
+| Name                                      | DSP | Pragma | Variable | Op        | Impl   | Latency |
++-------------------------------------------+-----+--------+----------+-----------+--------+---------+
+| + lzc_hls_naive                           | 0   |        |          |           |        |         |
+|   icmp_ln8_fu_281_p2                      |     |        | icmp_ln8 | seteq     | auto   | 0       |
+|  + lzc_hls_naive_Pipeline_VITIS_LOOP_12_1 | 0   |        |          |           |        |         |
+|    bitselect_1ns_128ns_7ns_1_1_1_U1       |     |        | tmp_1    | bitselect | auto   | 0       |
+|    tmp_2_fu_331_p2                        |     |        | i_34     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U2       |     |        | tmp_2    | bitselect | auto   | 0       |
+|    tmp_3_fu_345_p2                        |     |        | i_35     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U3       |     |        | tmp_3    | bitselect | auto   | 0       |
+|    tmp_4_fu_359_p2                        |     |        | i_36     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U4       |     |        | tmp_4    | bitselect | auto   | 0       |
+|    tmp_5_fu_373_p2                        |     |        | i_37     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U5       |     |        | tmp_5    | bitselect | auto   | 0       |
+|    tmp_6_fu_387_p2                        |     |        | i_38     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U6       |     |        | tmp_6    | bitselect | auto   | 0       |
+|    tmp_7_fu_401_p2                        |     |        | i_39     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U7       |     |        | tmp_7    | bitselect | auto   | 0       |
+|    tmp_8_fu_415_p2                        |     |        | i_40     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U8       |     |        | tmp_8    | bitselect | auto   | 0       |
+|    tmp_9_fu_429_p2                        |     |        | i_41     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U9       |     |        | tmp_9    | bitselect | auto   | 0       |
+|    tmp_10_fu_443_p2                       |     |        | i_42     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U10      |     |        | tmp_10   | bitselect | auto   | 0       |
+|    tmp_11_fu_457_p2                       |     |        | i_43     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U11      |     |        | tmp_11   | bitselect | auto   | 0       |
+|    tmp_12_fu_471_p2                       |     |        | i_44     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U12      |     |        | tmp_12   | bitselect | auto   | 0       |
+|    tmp_13_fu_485_p2                       |     |        | i_45     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U13      |     |        | tmp_13   | bitselect | auto   | 0       |
+|    tmp_14_fu_499_p2                       |     |        | i_46     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U14      |     |        | tmp_14   | bitselect | auto   | 0       |
+|    tmp_15_fu_513_p2                       |     |        | i_47     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U15      |     |        | tmp_15   | bitselect | auto   | 0       |
+|    tmp_16_fu_527_p2                       |     |        | i_48     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U16      |     |        | tmp_16   | bitselect | auto   | 0       |
+|    tmp_17_fu_541_p2                       |     |        | i_49     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U17      |     |        | tmp_17   | bitselect | auto   | 0       |
+|    tmp_18_fu_555_p2                       |     |        | i_50     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U18      |     |        | tmp_18   | bitselect | auto   | 0       |
+|    tmp_19_fu_569_p2                       |     |        | i_51     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U19      |     |        | tmp_19   | bitselect | auto   | 0       |
+|    tmp_20_fu_583_p2                       |     |        | i_52     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U20      |     |        | tmp_20   | bitselect | auto   | 0       |
+|    tmp_21_fu_597_p2                       |     |        | i_53     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U21      |     |        | tmp_21   | bitselect | auto   | 0       |
+|    tmp_22_fu_611_p2                       |     |        | i_54     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U22      |     |        | tmp_22   | bitselect | auto   | 0       |
+|    tmp_23_fu_625_p2                       |     |        | i_55     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U23      |     |        | tmp_23   | bitselect | auto   | 0       |
+|    tmp_24_fu_639_p2                       |     |        | i_56     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U24      |     |        | tmp_24   | bitselect | auto   | 0       |
+|    tmp_25_fu_653_p2                       |     |        | i_57     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U25      |     |        | tmp_25   | bitselect | auto   | 0       |
+|    tmp_26_fu_667_p2                       |     |        | i_58     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U26      |     |        | tmp_26   | bitselect | auto   | 0       |
+|    tmp_27_fu_681_p2                       |     |        | i_59     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U27      |     |        | tmp_27   | bitselect | auto   | 0       |
+|    tmp_28_fu_695_p2                       |     |        | i_60     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U28      |     |        | tmp_28   | bitselect | auto   | 0       |
+|    tmp_29_fu_709_p2                       |     |        | i_61     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U29      |     |        | tmp_29   | bitselect | auto   | 0       |
+|    tmp_30_fu_723_p2                       |     |        | i_62     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U30      |     |        | tmp_30   | bitselect | auto   | 0       |
+|    tmp_31_fu_737_p2                       |     |        | i_63     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U31      |     |        | tmp_31   | bitselect | auto   | 0       |
+|    tmp_32_fu_751_p2                       |     |        | i_64     | add       | fabric | 0       |
+|    bitselect_1ns_128ns_7ns_1_1_1_U32      |     |        | tmp_32   | bitselect | auto   | 0       |
+|    cnt_1_fu_762_p2                        |     |        | cnt_1    | add       | fabric | 0       |
+|    i_65_fu_768_p2                         |     |        | i_65     | add       | fabric | 0       |
++-------------------------------------------+-----+--------+----------+-----------+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
+  No bind storage info in design
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++----------+---------+----------------------------------------------------------------------------+-------------------------------+
+| Type     | Options | Location                                                                   | Inferred From                 |
++----------+---------+----------------------------------------------------------------------------+-------------------------------+
+| PIPELINE |         | loop VITIS_LOOP_12_1 (lzc_hls.cpp:12:22) in lzc_hls_naive (lzc_hls.cpp:12) | syn.compile.pipeline_loops=64 |
++----------+---------+----------------------------------------------------------------------------+-------------------------------+
+
+* Valid Pragma Syntax
++--------+-------------+-----------------------------------+
+| Type   | Options     | Location                          |
++--------+-------------+-----------------------------------+
+| UNROLL | factor = 32 | in lzc_hls_naive (lzc_hls.cpp:13) |
++--------+-------------+-----------------------------------+
+
+

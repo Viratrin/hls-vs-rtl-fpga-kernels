@@ -1,0 +1,164 @@
+
+
+================================================================
+== Synthesis Summary Report of 'popcount_hls'
+================================================================
++ General Information: 
+    * Date:           Mon Aug 17 21:36:14 2026
+    * Version:        2025.2 (Build 6295257 on Nov 14 2025)
+    * Project:        proj
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: artix7
+    * Target device:  xc7a35t-csg324-1
+    
+
+* Performance & Resource Estimates: 
++--------------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+----------+-----------+-----+
+|       Modules      | Issue|               | Iteration|         | Trip |          |      Latency     |      |      |    |          |           |     |
+|       & Loops      | Type | Violation Type|  Latency | Interval| Count| Pipelined| (cycles)|  (ns)  | Slack| BRAM | DSP|    FF    |    LUT    | URAM|
++--------------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+----------+-----------+-----+
+|+ popcount_hls      |     -|              -|         -|        4|     -|    rewind|        7|  70.000|  0.40|     -|   -|  61 (~0%)|  1509 (7%)|    -|
+| o VITIS_LOOP_10_1  |     -|              -|         3|        1|     4|       yes|        5|  50.000|  7.30|     -|   -|         -|          -|    -|
++--------------------+------+---------------+----------+---------+------+----------+---------+--------+------+------+----+----------+-----------+-----+
+    Name Prefix: '+' for module, 'o' for loop, '*' for dataflow
+
+
+================================================================
+== HW Interfaces
+================================================================
+* Other Ports
++-----------+---------+-----------+----------+
+| Port      | Mode    | Direction | Bitwidth |
++-----------+---------+-----------+----------+
+| ap_return |         | out       | 8        |
+| x         | ap_none | in        | 128      |
++-----------+---------+-----------+----------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------------------------------+
+| Interface | Type       | Ports                             |
++-----------+------------+-----------------------------------+
+| ap_clk    | clock      | ap_clk                            |
+| ap_rst    | reset      | ap_rst                            |
+| ap_ctrl   | ap_ctrl_hs | ap_done ap_idle ap_ready ap_start |
++-----------+------------+-----------------------------------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+--------------+
+| Argument | Direction | Datatype     |
++----------+-----------+--------------+
+| x        | in        | ap_uint<128> |
+| return   | out       | ap_uint<8>   |
++----------+-----------+--------------+
+
+* SW-to-HW Mapping
++----------+--------------+---------+
+| Argument | HW Interface | HW Type |
++----------+--------------+---------+
+| x        | x            | port    |
+| return   | ap_return    | port    |
++----------+--------------+---------+
+
+
+================================================================
+== Bind Op Report
+================================================================
++-------------------------------------+-----+--------+-------------+-----------+--------+---------+
+| Name                                | DSP | Pragma | Variable    | Op        | Impl   | Latency |
++-------------------------------------+-----+--------+-------------+-----------+--------+---------+
+| + popcount_hls                      | 0   |        |             |           |        |         |
+|   bitselect_1ns_128ns_7ns_1_1_1_U1  |     |        | tmp         | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U2  |     |        | tmp_1       | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U3  |     |        | tmp_3       | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U4  |     |        | tmp_4       | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U5  |     |        | tmp_6       | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U6  |     |        | tmp_8       | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U7  |     |        | tmp_9       | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U8  |     |        | tmp_10      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U9  |     |        | tmp_12      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U10 |     |        | tmp_14      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U11 |     |        | tmp_16      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U12 |     |        | tmp_17      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U13 |     |        | tmp_18      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U14 |     |        | tmp_19      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U15 |     |        | tmp_20      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U16 |     |        | tmp_21      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U17 |     |        | tmp_23      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U18 |     |        | tmp_25      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U19 |     |        | tmp_27      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U20 |     |        | tmp_28      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U21 |     |        | tmp_30      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U22 |     |        | tmp_31      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U23 |     |        | tmp_32      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U24 |     |        | tmp_33      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U25 |     |        | tmp_34      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U26 |     |        | tmp_35      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U27 |     |        | tmp_36      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U28 |     |        | tmp_37      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U29 |     |        | tmp_38      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U30 |     |        | tmp_39      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U31 |     |        | tmp_40      | bitselect | auto   | 0       |
+|   bitselect_1ns_128ns_7ns_1_1_1_U32 |     |        | tmp_41      | bitselect | auto   | 0       |
+|   add_ln12_fu_959_p2                |     |        | add_ln12    | add       | fabric | 0       |
+|   add_ln12_1_fu_965_p2              |     |        | add_ln12_1  | add       | fabric | 0       |
+|   add_ln12_2_fu_1080_p2             |     |        | add_ln12_2  | add       | fabric | 0       |
+|   add_ln12_3_fu_971_p2              |     |        | add_ln12_3  | add       | fabric | 0       |
+|   add_ln12_4_fu_977_p2              |     |        | add_ln12_4  | add       | fabric | 0       |
+|   add_ln12_5_fu_1096_p2             |     |        | add_ln12_5  | add       | fabric | 0       |
+|   add_ln12_6_fu_1106_p2             |     |        | add_ln12_6  | add       | fabric | 0       |
+|   add_ln12_7_fu_983_p2              |     |        | add_ln12_7  | add       | fabric | 0       |
+|   add_ln12_8_fu_989_p2              |     |        | add_ln12_8  | add       | fabric | 0       |
+|   add_ln12_9_fu_1122_p2             |     |        | add_ln12_9  | add       | fabric | 0       |
+|   add_ln12_10_fu_995_p2             |     |        | add_ln12_10 | add       | fabric | 0       |
+|   add_ln12_11_fu_1001_p2            |     |        | add_ln12_11 | add       | fabric | 0       |
+|   add_ln12_12_fu_1138_p2            |     |        | add_ln12_12 | add       | fabric | 0       |
+|   add_ln12_13_fu_1148_p2            |     |        | add_ln12_13 | add       | fabric | 0       |
+|   add_ln12_14_fu_1158_p2            |     |        | add_ln12_14 | add       | fabric | 0       |
+|   add_ln12_15_fu_1007_p2            |     |        | add_ln12_15 | add       | fabric | 0       |
+|   add_ln12_16_fu_1013_p2            |     |        | add_ln12_16 | add       | fabric | 0       |
+|   add_ln12_17_fu_1174_p2            |     |        | add_ln12_17 | add       | fabric | 0       |
+|   add_ln12_18_fu_1019_p2            |     |        | add_ln12_18 | add       | fabric | 0       |
+|   add_ln12_19_fu_1025_p2            |     |        | add_ln12_19 | add       | fabric | 0       |
+|   add_ln12_20_fu_1190_p2            |     |        | add_ln12_20 | add       | fabric | 0       |
+|   add_ln12_21_fu_1200_p2            |     |        | add_ln12_21 | add       | fabric | 0       |
+|   add_ln12_22_fu_1031_p2            |     |        | add_ln12_22 | add       | fabric | 0       |
+|   add_ln12_23_fu_1037_p2            |     |        | add_ln12_23 | add       | fabric | 0       |
+|   add_ln12_24_fu_1216_p2            |     |        | add_ln12_24 | add       | fabric | 0       |
+|   add_ln12_25_fu_1043_p2            |     |        | add_ln12_25 | add       | fabric | 0       |
+|   add_ln12_26_fu_1049_p2            |     |        | add_ln12_26 | add       | fabric | 0       |
+|   add_ln12_27_fu_1232_p2            |     |        | add_ln12_27 | add       | fabric | 0       |
+|   add_ln12_28_fu_1242_p2            |     |        | add_ln12_28 | add       | fabric | 0       |
+|   add_ln12_29_fu_1252_p2            |     |        | add_ln12_29 | add       | fabric | 0       |
+|   add_ln12_30_fu_1262_p2            |     |        | add_ln12_30 | add       | fabric | 0       |
+|   ap_return                         |     |        | acc_3       | add       | fabric | 0       |
+|   i_56_fu_1055_p2                   |     |        | i_56        | add       | fabric | 0       |
++-------------------------------------+-----+--------+-------------+-----------+--------+---------+
+
+
+================================================================
+== Storage Report
+================================================================
+  No bind storage info in design
+
+================================================================
+== Pragma Report
+================================================================
+* Inferred Pragmas
++----------+---------+-----------------------------------------------------------------------------------+-------------------------------+
+| Type     | Options | Location                                                                          | Inferred From                 |
++----------+---------+-----------------------------------------------------------------------------------+-------------------------------+
+| PIPELINE |         | loop VITIS_LOOP_10_1 (popcounthls.cpp:10:22) in popcount_hls (popcounthls.cpp:10) | syn.compile.pipeline_loops=64 |
++----------+---------+-----------------------------------------------------------------------------------+-------------------------------+
+
+* Valid Pragma Syntax
++--------+-------------+--------------------------------------+
+| Type   | Options     | Location                             |
++--------+-------------+--------------------------------------+
+| UNROLL | factor = 32 | in popcount_hls (popcounthls.cpp:11) |
++--------+-------------+--------------------------------------+
+
+
