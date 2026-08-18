@@ -21,7 +21,7 @@ Each kernel has its own top-level folder with parallel `rtl/` and `hls/` subfold
 ```
 <kernel>/
 ├── rtl/
-│   ├── *.sv               # hand-written SystemVerilog source(s) (+ testbench where available)
+│   ├── *.sv               # hand-written SystemVerilog source(s)
 │   ├── *.xdc               # Vivado timing constraint
 │   └── reports/            # post-synthesis utilization report from Vivado
 └── hls/
@@ -31,7 +31,7 @@ Each kernel has its own top-level folder with parallel `rtl/` and `hls/` subfold
 ```
 
 - `popcount/` — adder-tree RTL vs. HLS accumulation loop, 8 pragma variants.
-- `lzc/` — reduction-tree RTL (with a self-checking testbench) vs. HLS early-exit loop, 8 pragma variants.
+- `lzc/` — reduction-tree RTL vs. HLS early-exit loop, 8 pragma variants.
 - `fir/` — Kogge–Stone RTL vs. HLS tapped-delay-line/MAC, 4 pragma variants.
 
 ## Results
